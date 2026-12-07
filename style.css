@@ -1,0 +1,177 @@
+/* ============================================================
+   ALMAS // VISUAL LAB — HUD из будущего
+   Кислотная палитра: ядовито-розовый / мятный / фиолетовый
+   ============================================================ */
+
+:root{
+  --pink:#ff2bd6;
+  --mint:#00ffc8;
+  --violet:#8b5cff;
+  --ink:#04000c;
+  --text:#eae6ff;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Courier New", monospace;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html,body{
+  width:100%; height:100%; overflow:hidden;
+  background:var(--ink); color:var(--text);
+  font-family:var(--mono);
+  overscroll-behavior:none;
+  touch-action:none;
+}
+
+#stage{
+  position:fixed; inset:0; display:block;
+  width:100%; height:100%;
+  z-index:1;
+}
+
+/* ---------- CRT-слой: скан-линии ---------- */
+#scanlines{
+  position:fixed; inset:0; z-index:5; pointer-events:none;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.035) 0px,
+    rgba(255,255,255,.035) 1px,
+    rgba(0,0,0,0) 1px,
+    rgba(0,0,0,0) 3px
+  );
+  mix-blend-mode:overlay;
+  opacity:.55;
+}
+
+/* ---------- Виньетка ---------- */
+#vignette{
+  position:fixed; inset:0; z-index:6; pointer-events:none;
+  background:radial-gradient(ellipse at center,
+    rgba(0,0,0,0) 42%,
+    rgba(0,0,0,.55) 78%,
+    rgba(0,0,0,.92) 100%);
+}
+
+/* ---------- Общий HUD ---------- */
+.hud{
+  position:fixed; z-index:10;
+  display:flex; align-items:center;
+  pointer-events:none;
+}
+
+/* ---------- Верхняя панель ---------- */
+.hud-top{
+  top:0; left:0; right:0;
+  justify-content:space-between;
+  padding:14px 16px;
+  padding-top:calc(14px + env(safe-area-inset-top, 0px));
+}
+
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-size:12px; letter-spacing:.22em; font-weight:700;
+  text-shadow:0 0 12px rgba(255,43,214,.8);
+}
+
+.brand .dot{
+  width:9px; height:9px; border-radius:50%;
+  background:var(--mint);
+  box-shadow:0 0 10px var(--mint), 0 0 22px var(--mint);
+  animation:beat 1.15s ease-in-out infinite;
+}
+@keyframes beat{
+  0%,100%{ transform:scale(1); opacity:1; }
+  50%{ transform:scale(.55); opacity:.45; }
+}
+
+.brand-text{ color:var(--text); }
+.brand .accent{ color:var(--pink); }
+
+.stats{ display:flex; gap:14px; }
+
+.stat{
+  display:flex; flex-direction:column; align-items:flex-end;
+  font-size:9px; letter-spacing:.18em;
+}
+.stat .k{ color:rgba(234,230,255,.42); }
+.stat .v{
+  font-size:14px; font-weight:700; color:var(--mint);
+  text-shadow:0 0 10px rgba(0,255,200,.7);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- Нижний пульт ---------- */
+.hud-dock{
+  left:50%; transform:translateX(-50%);
+  bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+  gap:8px;
+  padding:8px;
+  pointer-events:auto;
+  border-radius:16px;
+  background:rgba(10,0,24,.55);
+  border:1px solid rgba(139,92,255,.35);
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 0 34px rgba(139,92,255,.28), inset 0 0 22px rgba(255,43,214,.08);
+  max-width:calc(100vw - 24px);
+}
+
+.hud-dock button{
+  position:relative;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:3px;
+  min-width:74px;
+  padding:9px 10px;
+  border:1px solid rgba(234,230,255,.14);
+  border-radius:11px;
+  background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+  color:rgba(234,230,255,.62);
+  font-family:var(--mono);
+  font-size:8.5px; letter-spacing:.14em; font-weight:700;
+  cursor:pointer;
+  transition:color .18s, border-color .18s, box-shadow .18s, transform .12s;
+  white-space:nowrap;
+}
+.hud-dock button b{
+  font-size:11px; letter-spacing:.1em;
+  color:rgba(234,230,255,.35);
+  transition:color .18s;
+}
+.hud-dock button:active{ transform:scale(.94); }
+
+.hud-dock button.active{
+  color:#fff;
+  border-color:var(--pink);
+  background:linear-gradient(180deg, rgba(255,43,214,.24), rgba(139,92,255,.10));
+  box-shadow:0 0 20px rgba(255,43,214,.55), inset 0 0 14px rgba(255,43,214,.22);
+}
+.hud-dock button.active b{ color:var(--pink); }
+
+.hud-dock .audio.on{
+  color:#fff;
+  border-color:var(--mint);
+  box-shadow:0 0 20px rgba(0,255,200,.5), inset 0 0 14px rgba(0,255,200,.2);
+}
+.hud-dock .audio.on b{ color:var(--mint); }
+
+/* ---------- Подсказка ---------- */
+.hint{
+  position:fixed; z-index:10;
+  left:50%; transform:translateX(-50%);
+  bottom:calc(96px + env(safe-area-inset-bottom, 0px));
+  display:flex; align-items:center; gap:8px;
+  font-size:8.5px; letter-spacing:.16em;
+  color:rgba(234,230,255,.4);
+  pointer-events:none;
+  transition:opacity 1.2s ease;
+  text-align:center;
+  padding:0 12px;
+}
+.hint i{ color:var(--pink); font-style:normal; }
+.hint.fade{ opacity:0; }
+
+@media (max-width:420px){
+  .hud-dock button{ min-width:0; padding:8px 7px; font-size:7.5px; }
+  .hud-dock button span{ display:none; }
+  .hud-dock button b{ font-size:14px; }
+  .hint{ font-size:7.5px; }
+}
