@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>ALMAS // VISUAL LAB</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="stage"></canvas>
+
+<div id="scanlines"></div>
+<div id="vignette"></div>
+
+<header class="hud hud-top">
+  <div class="brand">
+    <span class="dot"></span>
+    <span class="brand-text">ALMAS<span class="accent">//</span>VISUAL<span class="accent">LAB</span></span>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="k">FPS</span><span class="v" id="fps">--</span></div>
+    <div class="stat"><span class="k">AUDIO</span><span class="v" id="lvl">--</span></div>
+  </div>
+</header>
+
+<nav class="hud hud-dock" id="dock">
+  <button class="fx active" data-fx="0"><b>01</b><span>ЖИДКИЙ ХРОМ</span></button>
+  <button class="fx" data-fx="1"><b>02</b><span>НЕЙРОСЕТЬ</span></button>
+  <button class="fx" data-fx="2"><b>03</b><span>ГЛИТЧ-КОСМОС</span></button>
+  <button class="audio" id="audioBtn"><b>&#9673;</b><span>ЗВУК ВКЛ</span></button>
+</nav>
+
+<div class="hint" id="hint">
+  <span>ТАП — ВСПЫШКА</span><i>/</i>
+  <span>СВАЙП — ИСКАЖЕНИЕ</span><i>/</i>
+  <span>ВЫСОТА ПАЛЬЦА — ТОН</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
